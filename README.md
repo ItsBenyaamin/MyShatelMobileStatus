@@ -15,6 +15,8 @@ git clone https://github.com/ItsBenyaamin/MyShatelMobileStatus.git ~/.local/shar
 
 ```
 
+**Note for Wayland users:** GNOME Shell on Wayland does not automatically detect newly placed extension folders. Before enabling the extension, you must **log out of your current GNOME session and log back in** for the shell to recognize it.
+
 Enable the extension:
 
 ```bash

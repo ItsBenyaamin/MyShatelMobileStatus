@@ -76,7 +76,10 @@ import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Ex
         shouldShowExpireRow.add_suffix(shouldShowExpireSwitch);
 
 
-        const headersRow = new Adw.ActionRow({title: "Request you copied"});
+        const headersRow = new Adw.ActionRow({
+            title: "Profile Request (cURL)",
+            subtitle: "Copy as cURL for getSubscriptionProfileFiltered",
+        });
         generalGroup.add(headersRow);
 
         const headersEntry = new Gtk.Entry({
@@ -87,6 +90,24 @@ import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Ex
         settings.bind(
             'curl-string',
             headersEntry,
+            'text',
+            Gio.SettingsBindFlags.DEFAULT
+        );
+
+        const refreshRow = new Adw.ActionRow({
+            title: "Refresh Request (cURL)",
+            subtitle: "Optional: Copy as cURL for api/token/refresh/ (30-day auto-refresh)",
+        });
+        generalGroup.add(refreshRow);
+
+        const refreshEntry = new Gtk.Entry({
+            hexpand: true,
+        });
+        refreshRow.add_suffix(refreshEntry);
+
+        settings.bind(
+            'refresh-curl-string',
+            refreshEntry,
             'text',
             Gio.SettingsBindFlags.DEFAULT
         );

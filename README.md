@@ -26,10 +26,9 @@ gnome-extensions enable my-shatelmobile-status@benyaamin.com
 
 Open [ShatelMobile](https://my.shatelmobile.ir/) website, Login.
 
-Then, You need to open a brower tab and press `F12` to open `Inspect`. Click on the `Network` tab and reload the website.
+Then, open a browser tab and press `F12` to open `Inspect`. Click on the `Network` tab, filter to `Fetch/XHR`, and reload the `/remained?tab=internet` page.
 
-look for `remained` request.
-
-Right click on it and choose `Copy` -> `Copy as cURL` and paste it on extension's preference window.
+1. Look for the `getSubscriptionProfileFiltered` request. Right-click on it, choose `Copy` -> `Copy as cURL`, and paste it into **Profile Request (cURL)** in the extension's preferences window.
+2. *(Recommended for 30-day auto-refresh)* Also look for the `token/refresh` request, `Copy as cURL`, and paste it into **Refresh Request (cURL)**. Without this, the access token expires every 24 hours.
 
 <img src="assets/screen_shot2.png" width="300" title="MyShatelMobileStatus" alt="MyShatelMobileStatus"/>

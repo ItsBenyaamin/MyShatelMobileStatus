@@ -8,21 +8,29 @@ This gnome extension shows your remained internet traffic and expire date of Sha
 
 # How to use
 
-Clone the repository(copy the exact command):
+Download and install the latest release bundle:
 
 ```bash
-git clone https://github.com/ItsBenyaamin/MyShatelMobileStatus.git ~/.local/share/gnome-shell/extensions/my-shatelmobile-status@benyaamin.com/
-
+curl -L -o my-shatelmobile-status@benyaamin.com.shell-extension.zip \
+  https://github.com/amirkazemzade/MyShatelMobileStatus/releases/latest/download/my-shatelmobile-status@benyaamin.com.shell-extension.zip
+gnome-extensions install --force my-shatelmobile-status@benyaamin.com.shell-extension.zip
 ```
 
-**Note for Wayland users:** GNOME Shell on Wayland does not automatically detect newly placed extension folders. Before enabling the extension, you must **log out of your current GNOME session and log back in** for the shell to recognize it.
+**Note for Wayland users:** GNOME Shell on Wayland does not automatically detect newly installed extensions. Before enabling the extension, you must **log out of your current GNOME session and log back in** for the shell to recognize it.
 
 Enable the extension:
 
 ```bash
 gnome-extensions enable my-shatelmobile-status@benyaamin.com
-
 ```
+
+### Development
+
+- `make pack` — build the `.shell-extension.zip` bundle in `dist/`
+- `make install` — pack and install the extension locally via `gnome-extensions install --force`
+- `make debug` — pack, install, and launch a nested GNOME Shell devkit session (`dbus-run-session -- gnome-shell --devkit --wayland`; requires `mutter-devkit`)
+- `make clear-data` — reset all saved extension settings and tokens (`dconf reset -f /org/gnome/shell/extensions/MyShatelMobileStatus/`)
+- `make clean` — remove the `dist/` build directory
 
 Open [ShatelMobile](https://my.shatelmobile.ir/) website, Login.
 

@@ -1,2 +1,5 @@
 *.har
 __pycache__/
+dist/
+*.shell-extension.zip
+

@@ -12,7 +12,7 @@ Download and install the latest release bundle:
 
 ```bash
 curl -L -o my-shatelmobile-status@benyaamin.com.shell-extension.zip \
-  https://github.com/amirkazemzade/MyShatelMobileStatus/releases/latest/download/my-shatelmobile-status@benyaamin.com.shell-extension.zip
+  https://github.com/ItsBenyaamin/MyShatelMobileStatus/releases/latest/download/my-shatelmobile-status@benyaamin.com.shell-extension.zip
 gnome-extensions install --force my-shatelmobile-status@benyaamin.com.shell-extension.zip
 ```
 
